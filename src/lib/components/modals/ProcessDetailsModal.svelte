@@ -221,8 +221,9 @@
       ><Collapsible.Root
         ><Collapsible.Trigger
           class="flex w-full items-center justify-between gap-3 rounded-md border border-border bg-card p-4 text-sm font-medium focus-visible:outline-2 focus-visible:outline-ring"
-          >{$t("processDetailsModal.environmentVariables")}{process.environ
-            .length})<ChevronDown class="size-4" /></Collapsible.Trigger
+          >{$t("processDetailsModal.environmentVariables", {
+            count: process.environ.length,
+          })}<ChevronDown class="size-4" /></Collapsible.Trigger
         ><Collapsible.Content class="pt-3"
           ><p class="mb-3 text-xs text-muted-foreground">
             {$t("processDetailsModal.valuesReportedByTheOperatingSystemFor")}

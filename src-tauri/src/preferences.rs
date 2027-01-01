@@ -198,10 +198,10 @@ mod tests {
     #[test]
     fn language_accepts_known_locales_and_preserves_the_saved_choice() {
         let mut config = defaults();
-        assert_eq!(config["behavior"]["language"], "en");
-        merge(&mut config, &json!({"behavior":{"language":"zh-CN"}}));
-        merge(&mut config, &json!({"behavior":{"language":"unsupported"}}));
         assert_eq!(config["behavior"]["language"], "zh-CN");
+        merge(&mut config, &json!({"behavior":{"language":"en"}}));
+        merge(&mut config, &json!({"behavior":{"language":"unsupported"}}));
+        assert_eq!(config["behavior"]["language"], "en");
     }
     #[test]
     fn independent_patches_do_not_overwrite_other_windows() {

@@ -21,8 +21,9 @@
     }}
     ><AlertDialog.Header
       ><AlertDialog.Title
-        >{$t("killProcessModal.end")}
-        {process?.name || "this process"}?</AlertDialog.Title
+        >{$t("killProcessModal.end", {
+          name: process?.name || $t("killProcessModal.thisProcess"),
+        })}</AlertDialog.Title
       ><AlertDialog.Description
         >{$t(
           "killProcessModal.thisStopsTheSelectedProcessUnsavedWork",

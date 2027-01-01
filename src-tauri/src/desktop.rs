@@ -158,7 +158,7 @@ pub fn apply_language(app: &AppHandle, chinese: bool) -> tauri::Result<()> {
     Ok(())
 }
 pub fn setup(app: &AppHandle) -> tauri::Result<()> {
-    apply_language(app, false)?;
+    apply_language(app, true)?;
     app.on_menu_event(|app, event| {
         let _ = match event.id.as_ref() {
             "app-settings" => open_settings(app.clone(), None),

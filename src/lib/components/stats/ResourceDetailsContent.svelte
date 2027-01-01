@@ -360,8 +360,9 @@
       {#if identity.platform !== "windows"}<dl class="grid grid-cols-3 gap-3">
           {#each stats.load_avg as value, index}<div>
               <dt class="text-xs text-muted-foreground">
-                {[1, 5, 15][index]}
-                {$t("resourceDetailsContent.minute")}{index ? "s" : ""}
+                {$t("resourceDetailsContent.loadWindow", {
+                  count: [1, 5, 15][index],
+                })}
               </dt>
               <dd class="mt-1 text-xl font-semibold tabular-nums">
                 {Number.isFinite(value)
